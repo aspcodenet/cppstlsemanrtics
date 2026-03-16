@@ -23,6 +23,9 @@ public:
     int getYear() const{
         return year;
     }
+    void setYear(int year){
+        this->year = year;
+    }
     MovieType getMovieType() const{
         return type;
     }
@@ -179,6 +182,63 @@ int main(){
         }   
         return movie1.getYear() < movie2.getYear(); // return true if movie1 should be before movie2
     });
+
+
+    // for_each
+    // for(Movie movie : greatMovies){ // for each
+    //     std::cout << movie.getName() << " - " << movie.getYear() << std::endl;
+    //     break;
+    // }
+    std::for_each(std::begin(greatMovies), std::end(greatMovies), [](const Movie& movie){
+        std::cout << movie.getName() << " - " << movie.getYear() << std::endl;
+    });
+
+
+
+    // find is not always find - 
+    // login -> return the user
+
+    // find_if - find the first movie created in 2005
+    auto it = std::find_if(std::begin(greatMovies), std::end(greatMovies), [](const Movie& movie){
+        return movie.getYear() == 2005;
+    });
+
+    if(it == std::end(greatMovies)){
+        std::cout << "There is no movie created in 2005" << std::endl;
+    } else {
+        std::cout << "The first movie created in 2005 is: " << it->getName() << std::endl;
+    }
+
+
+    // capture - find the first movie created in variable year
+    int year;
+    std::cout << "Enter a year and I will tell you how many movies were created in that year: ";
+    std::cin >> year;
+    int moviesCount = std::count_if(std::begin(greatMovies), std::end(greatMovies), [year](const Movie& movie){
+        return movie.getYear() == year; // return true if it should be counted
+    });
+
+    std::cout << "There are " << moviesCount << " movies created in " << year << std::endl;
+
+
+
+    // std::transform
+    // all movies are registered incorrectly - all years should be one more
+    std::for_each(std::begin(greatMovies), std::end(greatMovies), [](Movie& movie){
+        movie.setYear(movie.getYear() + 1); // set the year to one more than the original year
+    });
+
+
+    // std::transform(std::begin(greatMovies), std::end(greatMovies), std::begin(greatMovies), [](const Movie& movie){
+    //     Movie newMovie = movie; // copy the movie
+    //     newMovie.setYear(movie.getYear() + 1); // set the year to one more than the original year
+    //     return newMovie; // return the new movie
+    // });
+
+
+    
+
+    
 
 
 
